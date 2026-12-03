@@ -10,10 +10,14 @@ public class Solution0086 {
         }
         ListNode lessThanXHead = new ListNode(0);
         ListNode n = lessThanXHead;
-        if (head.value < x) {
+        while (head != null && head.value < x) {
             n.next = head;
             n = n.next;
             head = head.next;
+        }
+        if (head == null) {
+            lessThanXHead = lessThanXHead.next;
+            return lessThanXHead;
         }
         ListNode p = head;
         ListNode q = head.next;
