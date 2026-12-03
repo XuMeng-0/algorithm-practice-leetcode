@@ -72,6 +72,31 @@ class Solution0086Test {
         assertArrayEquals(convertLinkedListToArray(expected), convertLinkedListToArray(head));
     }
 
+    @Test
+    public void test7() {
+        ListNode node2 = new ListNode(3);
+        ListNode node1 = new ListNode(2, node2);
+        ListNode originalHead = new ListNode(1, node1);
+        ListNode head = solution.partition(originalHead, 4);
+        ListNode nodeB = new ListNode(3);
+        ListNode nodeA = new ListNode(2, nodeB);
+        ListNode expected = new ListNode(1, nodeA);
+        assertArrayEquals(convertLinkedListToArray(expected), convertLinkedListToArray(head));
+    }
+
+
+    @Test
+    public void test8() {
+        ListNode node2 = new ListNode(3);
+        ListNode node1 = new ListNode(2, node2);
+        ListNode originalHead = new ListNode(1, node1);
+        ListNode head = solution.partition(originalHead, 0);
+        ListNode nodeB = new ListNode(3);
+        ListNode nodeA = new ListNode(2, nodeB);
+        ListNode expected = new ListNode(1, nodeA);
+        assertArrayEquals(convertLinkedListToArray(expected), convertLinkedListToArray(head));
+    }
+
     private Integer[] convertLinkedListToArray(ListNode head) {
         List<Integer> elements = new ArrayList<>();
         ListNode p = head;
