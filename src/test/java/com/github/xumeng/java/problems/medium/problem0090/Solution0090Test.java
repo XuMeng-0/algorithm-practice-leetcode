@@ -2,6 +2,7 @@ package com.github.xumeng.java.problems.medium.problem0090;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -82,6 +83,24 @@ class Solution0090Test {
         List<Integer> subset3 = List.of(2, 2);
         List<Integer> subset4 = List.of(2, 2, 2);
         List<List<Integer>> expected = List.of(subset1, subset2, subset3, subset4);
+        assertListEquals(expected, subsets);
+    }
+
+    @Test
+    public void test7() {
+        int[] nums = {4, 4, 4, 1, 4};
+        List<List<Integer>> subsets = solution.subsetsWithDup(nums);
+        List<List<Integer>> expected = new ArrayList<>();
+        expected.add(List.of());
+        expected.add(List.of(1));
+        expected.add(List.of(4));
+        expected.add(List.of(1, 4));
+        expected.add(List.of(4, 4));
+        expected.add(List.of(1, 4, 4));
+        expected.add(List.of(4, 4, 4));
+        expected.add(List.of(1, 4, 4, 4));
+        expected.add(List.of(4, 4, 4, 4));
+        expected.add(List.of(1, 4, 4, 4, 4));
         assertListEquals(expected, subsets);
     }
 
