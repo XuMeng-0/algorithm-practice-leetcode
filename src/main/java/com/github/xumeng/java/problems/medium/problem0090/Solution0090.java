@@ -7,6 +7,7 @@ import java.util.List;
 public class Solution0090 {
 
     public List<List<Integer>> subsetsWithDup(int[] nums) {
+        Arrays.sort(nums);
         List<List<Integer>> subsets = new ArrayList<>();
         int n = nums.length;
         subsets.add(List.of());
