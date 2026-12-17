@@ -49,7 +49,7 @@ class Solution0092 {
             if (position == targetPosition) {
                 p.next = null
                 part2 = q
-                break;
+                break
             }
             p = p.next
             q = q.next
