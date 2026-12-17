@@ -19,8 +19,8 @@ class Solution0092 {
         val headPart: ListNode? = parts[0]
         val middlePart: ListNode? = parts[1]
         val tailPart: ListNode? = parts[2]
-        val reversedPart2 = reverseLinkedList(middlePart)
-        mutableHead = concatLinkedList(headPart, reversedPart2)
+        val reversedMiddlePart = reverseLinkedList(middlePart)
+        mutableHead = concatLinkedList(headPart, reversedMiddlePart)
         mutableHead = concatLinkedList(mutableHead, tailPart)
         return mutableHead
     }
