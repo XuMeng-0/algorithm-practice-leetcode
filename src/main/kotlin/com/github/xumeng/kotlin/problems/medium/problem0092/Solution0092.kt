@@ -26,55 +26,34 @@ class Solution0092 {
     }
 
     private fun splitLinkedList(head: ListNode?, left: Int, right: Int): Array<ListNode?> {
-        val parts1: Array<ListNode?> = splitLinkedListLeft(head, left)
+        val parts1: Array<ListNode?> = splitLinkedListAtTargetPosition(head, left)
         val leftPart: ListNode? = parts1[0]
         val rightPart: ListNode? = parts1[1]
-        val parts2 = splitLinkedListRight(rightPart, right)
+        val parts2 = splitLinkedListAtTargetPosition(rightPart, right - left + 2)
         return arrayOf(leftPart, parts2[0], parts2[1])
     }
 
-    private fun splitLinkedListLeft(head: ListNode?, left: Int): Array<ListNode?> {
+    private fun splitLinkedListAtTargetPosition(head: ListNode?, targetPosition: Int): Array<ListNode?> {
         if (head == null) {
             return arrayOf(null, null)
         }
-        if (head.value == left) {
+        if (targetPosition == 1) {
             return arrayOf(null, head)
         }
+        var position = 2
         val part1: ListNode = head
         var part2: ListNode? = null
         var p: ListNode? = head
         var q: ListNode? = head.next
         while (p != null && q != null) {
-            if (q.value == left) {
+            if (position == targetPosition) {
                 p.next = null
                 part2 = q
                 break;
             }
             p = p.next
             q = q.next
-        }
-        return arrayOf(part1, part2)
-    }
-
-    private fun splitLinkedListRight(head: ListNode?, right: Int): Array<ListNode?> {
-        if (head == null) {
-            return arrayOf(null, null)
-        }
-        if (head.value == right) {
-            return arrayOf(null, head)
-        }
-        val part1: ListNode = head
-        var part2: ListNode? = null
-        var p: ListNode? = head
-        var q: ListNode? = head.next
-        while (p != null && q != null) {
-            if (p.value == right) {
-                p.next = null
-                part2 = q
-                break;
-            }
-            p = p.next
-            q = q.next
+            position++
         }
         return arrayOf(part1, part2)
     }
