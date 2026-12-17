@@ -53,6 +53,18 @@ class Solution0092Test {
     }
 
     @Test
+    fun test24() {
+        val originalHead = ListNode(3)
+        val node1 = ListNode(5)
+        originalHead.next = node1
+        val reversedHead: ListNode? = solution.reverseBetween(originalHead, 1, 2)
+        val expected = ListNode(5)
+        val nodeA = ListNode(3)
+        expected.next = nodeA
+        assertArrayEquals(convertLinkedListToArray(expected), convertLinkedListToArray(reversedHead))
+    }
+
+    @Test
     fun test31() {
         val originalHead = ListNode(1)
         val node1 = ListNode(2)
